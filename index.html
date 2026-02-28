@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laude Studio — AI Consultancy for Data-Rich Businesses</title>
+  <meta name="description" content="Laude Studio empowers data-rich businesses with practical, human-centered AI solutions. Strategy, implementation, and partnership — not dependency.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #1A1F36;
+      --navy-light: #252B45;
+      --navy-90: rgba(26, 31, 54, 0.9);
+      --accent: #5B6CF7;
+      --accent-hover: #4A5AE0;
+      --accent-glow: rgba(91, 108, 247, 0.15);
+      --gold: #C9A96E;
+      --gold-light: rgba(201, 169, 110, 0.12);
+      --white: #FFFFFF;
+      --off-white: #F7F7F9;
+      --gray-100: #EDEDF0;
+      --gray-200: #D4D4DB;
+      --gray-400: #9191A0;
+      --gray-600: #5E5E72;
+      --font-heading: 'Instrument Sans', sans-serif;
+      --font-body: 'Lexend', sans-serif;
+      --max-width: 1140px;
+      --radius: 8px;
+      --radius-lg: 12px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.65;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* --- Navigation --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gray-100);
+      transition: box-shadow 0.3s;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 1px 12px rgba(26, 31, 54, 0.06);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.4rem;
+      background: var(--accent);
+      color: var(--white) !important;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      font-size: 0.85rem !important;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      color: var(--white) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--navy);
+      margin: 5px 0;
+      transition: transform 0.3s, opacity 0.3s;
+      border-radius: 1px;
+    }
+
+    /* --- Hero --- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 2rem 6rem;
+      background: var(--navy);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 70%;
+      height: 120%;
+      background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 50%;
+      height: 80%;
+      background: radial-gradient(ellipse, var(--gold-light) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 1.75rem;
+      letter-spacing: -0.025em;
+      max-width: 680px;
+    }
+
+    .hero h1 .accent {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--gray-200);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(91, 108, 247, 0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-dark {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--gray-200);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--navy);
+    }
+
+    /* --- Section defaults --- */
+    section {
+      padding: 6.5rem 2rem;
+    }
+
+    .section-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .section-desc {
+      color: var(--gray-600);
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    /* --- Problem / Why --- */
+    .problem {
+      background: var(--off-white);
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .problem-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .problem-points li {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .problem-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: var(--accent-glow);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-top: 0.1rem;
+    }
+
+    .problem-points h4 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .problem-points p {
+      color: var(--gray-600);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* --- Services --- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      padding: 2.25rem 2rem;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      transition: box-shadow 0.3s, transform 0.3s, border-color 0.3s;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 8px 30px rgba(26, 31, 54, 0.06);
+      transform: translateY(-3px);
+      border-color: var(--gray-200);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-glow);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--accent);
+    }
+
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: var(--navy);
+    }
+
+    .service-card p {
+      color: var(--gray-600);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* --- Values --- */
+    .values {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .values .section-label {
+      color: var(--gold);
+    }
+
+    .values .section-heading {
+      color: var(--white);
+    }
+
+    .values .section-desc {
+      color: var(--gray-200);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .value-card {
+      padding: 2rem 1.75rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .value-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .value-number {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    .value-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .value-card p {
+      color: var(--gray-200);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* --- How it works --- */
+    .process {
+      background: var(--off-white);
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-number {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-step h4 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--navy);
+    }
+
+    .process-step p {
+      color: var(--gray-600);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* --- Audience --- */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .audience-card {
+      padding: 2.25rem 2rem;
+      background: var(--off-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--gray-100);
+      transition: border-color 0.3s;
+    }
+
+    .audience-card:hover {
+      border-color: var(--accent);
+    }
+
+    .audience-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--navy);
+    }
+
+    .audience-card p {
+      color: var(--gray-600);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    .audience-tag {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* --- CTA Banner --- */
+    .cta-banner {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 200%;
+      background: radial-gradient(ellipse, var(--accent-glow) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .cta-banner .section-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-banner p {
+      color: var(--gray-200);
+      font-weight: 300;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+
+    .cta-banner .btn-primary:hover {
+      box-shadow: 0 4px 24px rgba(91, 108, 247, 0.4);
+    }
+
+    /* --- Contact --- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .contact-info p {
+      color: var(--gray-600);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      font-weight: 300;
+    }
+
+    .contact-detail {
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-detail strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gray-400);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-detail a,
+    .contact-detail span {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .contact-detail a:hover {
+      color: var(--accent);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gray-600);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--gray-100);
+      border-radius: 6px;
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 400;
+      background: var(--off-white);
+      color: var(--navy);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%239191A0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .contact-form .btn {
+      align-self: flex-start;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: var(--navy);
+      color: var(--gray-200);
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 3rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      max-width: 320px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-logo span {
+      color: var(--accent);
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--gray-400);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 3rem;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gray-400);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col a {
+      color: var(--gray-200);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: var(--gray-400);
+      font-weight: 300;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 900px) {
+      .services-grid,
+      .values-grid,
+      .audience-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--gray-100);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .services-grid,
+      .values-grid,
+      .audience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .problem-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 7rem 1.5rem 4rem;
+        min-height: auto;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* --- Fade-in animation --- */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Laude <span>Studio</span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How We Work</a></li>
+        <li><a href="#values">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content fade-in">
+        <div class="hero-label">AI Consultancy</div>
+        <h1>Your data is an asset.<br>Let's put it to <span class="accent">work</span>.</h1>
+        <p>Laude Studio helps data-rich businesses cut through the AI noise with practical, human-centered solutions that actually move the needle.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a free strategy call</a>
+          <a href="#services" class="btn btn-ghost">See how we help</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem Section -->
+  <section class="problem" id="problem">
+    <div class="section-inner">
+      <div class="problem-grid">
+        <div class="fade-in">
+          <p class="section-label">Sound familiar?</p>
+          <h2 class="section-heading">You know AI matters. You're just not sure where to start.</h2>
+          <p style="color: var(--gray-600); font-weight: 300; line-height: 1.75; margin-top: 1rem;">Most businesses are sitting on gold mines of data — but the AI landscape is noisy, overhyped, and full of vendors selling hammers looking for nails. You don't need another tool. You need a clear-eyed partner.</p>
+        </div>
+        <ul class="problem-points fade-in">
+          <li>
+            <div class="problem-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+            </div>
+            <div>
+              <h4>Drowning in AI hype</h4>
+              <p>Every vendor promises transformation but few deliver results you can measure.</p>
+            </div>
+          </li>
+          <li>
+            <div class="problem-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            </div>
+            <div>
+              <h4>Data-rich, insight-poor</h4>
+              <p>Years of valuable data sitting in spreadsheets, CRMs, and systems — untapped.</p>
+            </div>
+          </li>
+          <li>
+            <div class="problem-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2m22-4l-5-5m0 10V11m-6-5a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+            </div>
+            <div>
+              <h4>No in-house AI expertise</h4>
+              <p>You need guidance from someone who speaks business and technology fluently.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="section-inner">
+      <p class="section-label fade-in">What we do</p>
+      <h2 class="section-heading fade-in">Practical AI, tailored to your business</h2>
+      <p class="section-desc fade-in">We don't do cookie-cutter. Every engagement starts with understanding your data, your team, and what success actually looks like for you.</p>
+      <div class="services-grid">
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3>AI Strategy & Roadmapping</h3>
+          <p>We audit your data landscape, identify high-impact AI opportunities, and build a phased plan your team can actually execute.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 2v6h6M16 13H8m8 4H8m2-8H8"/></svg>
+          </div>
+          <h3>Custom AI Solutions</h3>
+          <p>From intelligent automation to predictive analytics — we design and build AI tools shaped around your workflows, not the other way around.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-3">
+          <div class="service-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Team Enablement & Training</h3>
+          <p>We upskill your people so AI becomes a capability you own — not a service you rent. Partnership, not dependency.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-1">
+          <div class="service-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+          </div>
+          <h3>AI Demos & Prototypes</h3>
+          <p>See possibilities before committing. We build interactive proofs-of-concept that show stakeholders exactly what AI can do with your data.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16l4-6 4 4 5-8"/></svg>
+          </div>
+          <h3>Data Strategy & Architecture</h3>
+          <p>AI is only as good as the data feeding it. We help you clean, organize, and structure your data for maximum impact.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-3">
+          <div class="service-icon">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Brand & Positioning for AI</h3>
+          <p>Communicate your AI-powered edge with clarity. Brand strategy, messaging, and visual identity that builds trust, not buzzwords.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Work -->
+  <section class="process" id="process">
+    <div class="section-inner">
+      <div style="text-align: center; margin-bottom: 3.5rem;">
+        <p class="section-label fade-in">How we work</p>
+        <h2 class="section-heading fade-in">From conversation to capability</h2>
+        <p class="section-desc fade-in" style="margin-left: auto; margin-right: auto;">No mystery. No months of discovery with nothing to show. Here's what working with Laude Studio looks like.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step fade-in fade-in-delay-1">
+          <div class="step-number">1</div>
+          <h4>Listen & Learn</h4>
+          <p>We get to know your business, your data, and your goals. No pitch deck — just honest conversation.</p>
+        </div>
+        <div class="process-step fade-in fade-in-delay-1">
+          <div class="step-number">2</div>
+          <h4>Map the Opportunity</h4>
+          <p>We identify where AI can create the most value and build a clear, prioritized roadmap.</p>
+        </div>
+        <div class="process-step fade-in fade-in-delay-2">
+          <div class="step-number">3</div>
+          <h4>Build & Validate</h4>
+          <p>We prototype, test, and refine solutions with your team — fast feedback loops, no black boxes.</p>
+        </div>
+        <div class="process-step fade-in fade-in-delay-3">
+          <div class="step-number">4</div>
+          <h4>Launch & Empower</h4>
+          <p>We deploy, train your team, and hand over the keys. You keep the capability long after we leave.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who We Help -->
+  <section id="audience">
+    <div class="section-inner">
+      <p class="section-label fade-in">Who we help</p>
+      <h2 class="section-heading fade-in">Built for businesses with big data and real ambition</h2>
+      <p class="section-desc fade-in">We work best with companies who have deep data, meaningful problems, and the willingness to invest in solutions that last.</p>
+      <div class="audience-grid">
+        <div class="audience-card fade-in fade-in-delay-1">
+          <div class="audience-tag">Founders</div>
+          <h3>Non-technical founders</h3>
+          <p>You know AI is an opportunity — you just need a trusted guide who can translate the tech into strategy and results.</p>
+        </div>
+        <div class="audience-card fade-in fade-in-delay-2">
+          <div class="audience-tag">Marketing</div>
+          <h3>Marketing teams at mid-size companies</h3>
+          <p>Sitting on years of customer data and campaign history? We help you turn that into personalized, predictive marketing power.</p>
+        </div>
+        <div class="audience-card fade-in fade-in-delay-3">
+          <div class="audience-tag">Industry</div>
+          <h3>"Boring" companies with deep data</h3>
+          <p>Logistics, manufacturing, insurance, agriculture — the most exciting AI opportunities are in industries nobody thinks to look.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values" id="values">
+    <div class="section-inner">
+      <p class="section-label fade-in">Why Laude Studio</p>
+      <h2 class="section-heading fade-in">What we believe shapes how we work</h2>
+      <p class="section-desc fade-in">These aren't just words on a wall. They're the principles behind every recommendation, every line of code, and every conversation.</p>
+      <div class="values-grid">
+        <div class="value-card fade-in fade-in-delay-1">
+          <div class="value-number">01</div>
+          <h3>Clarity Over Complexity</h3>
+          <p>We make the complex understandable. If we can't explain it simply, we haven't understood it well enough.</p>
+        </div>
+        <div class="value-card fade-in fade-in-delay-2">
+          <div class="value-number">02</div>
+          <h3>Your Data, Your Advantage</h3>
+          <p>Your data is uniquely yours. We help you turn it into a competitive edge no one else can replicate.</p>
+        </div>
+        <div class="value-card fade-in fade-in-delay-3">
+          <div class="value-number">03</div>
+          <h3>Partnership, Not Dependency</h3>
+          <p>Our goal is to make you less reliant on us over time — not more. We transfer knowledge, not just deliverables.</p>
+        </div>
+        <div class="value-card fade-in fade-in-delay-1">
+          <div class="value-number">04</div>
+          <h3>Substance Over Spectacle</h3>
+          <p>We'd rather show you something that works than wow you with something that doesn't. Results over flash.</p>
+        </div>
+        <div class="value-card fade-in fade-in-delay-2">
+          <div class="value-number">05</div>
+          <h3>Earned Excellence</h3>
+          <p>We don't assume we're the right fit. We earn trust through listening, delivering, and always being straight with you.</p>
+        </div>
+        <div class="value-card fade-in fade-in-delay-3">
+          <div class="value-number">06</div>
+          <h3>Human First, AI Second</h3>
+          <p>Technology serves people — never the other way around. Every solution starts with the human experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="section-inner">
+      <h2 class="fade-in">Ready to see what your data can do?</h2>
+      <p class="fade-in">Book a free 30-minute strategy call. No pitch, no pressure — just an honest look at where AI fits your business.</p>
+      <a href="#contact" class="btn btn-primary fade-in">Book your free call</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="section-inner contact-grid">
+      <div class="contact-info fade-in">
+        <p class="section-label">Get in touch</p>
+        <h2 class="section-heading">Let's figure this out together</h2>
+        <p>Whether you're just starting to explore AI or you've got a specific challenge in mind — reach out. The first conversation is always free and always useful.</p>
+        <div class="contact-detail">
+          <strong>Email</strong>
+          <a href="mailto:hello@laude.studio">hello@laude.studio</a>
+        </div>
+        <div class="contact-detail">
+          <strong>Website</strong>
+          <span>laude.studio</span>
+        </div>
+      </div>
+      <form class="contact-form fade-in" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" name="company" placeholder="Your company name">
+        </div>
+        <div class="form-group">
+          <label for="interest">What are you interested in?</label>
+          <select id="interest" name="interest">
+            <option value="" disabled selected>Select one</option>
+            <option value="strategy">AI Strategy & Roadmapping</option>
+            <option value="solutions">Custom AI Solutions</option>
+            <option value="training">Team Enablement & Training</option>
+            <option value="data">Data Strategy</option>
+            <option value="brand">Brand & Positioning</option>
+            <option value="other">Not sure yet — let's talk</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell us more</label>
+          <textarea id="message" name="message" placeholder="What's on your mind? What are you hoping AI can help with?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-dark">Send message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">Laude <span>Studio</span></div>
+          <p>Practical AI consulting for data-rich businesses. Clarity over complexity, always.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Services</h4>
+            <ul>
+              <li><a href="#services">AI Strategy</a></li>
+              <li><a href="#services">Custom Solutions</a></li>
+              <li><a href="#services">Team Training</a></li>
+              <li><a href="#services">Data Architecture</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#values">Our Values</a></li>
+              <li><a href="#process">How We Work</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Laude Studio. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Nav scroll shadow
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Scroll fade-in with IntersectionObserver
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Form handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn');
+      const original = btn.textContent;
+      btn.textContent = 'Sent! We\'ll be in touch.';
+      btn.style.background = '#16a34a';
+      e.target.reset();
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+      }, 3500);
+    }
+  </script>
+
+</body>
+</html>
